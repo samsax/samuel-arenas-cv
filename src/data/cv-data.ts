@@ -47,6 +47,7 @@ export const cvData: CVData = {
         en: [
           'Wrote the plan for and shipped an in-app toggle from the legacy portfolio page to the new home experience across the Ruby on Rails monolith and React UI, including a settings API with authorization, shared redirects, and bulk-update safeguards. Over 80% of paying customers have since turned both legacy pages off.',
           'Moved home views from static JSON to the home microservice (Node.js/NestJS, DynamoDB) with delta-aware seeding, entitlement filtering, and integration events via a transactional outbox and Debezium CDC to Kafka. Ran production data fixes as gated Kubernetes jobs: dry run, then live, one region at a time.',
+          'Built the Elasticsearch search endpoint behind the portfolio filters in the Rails monolith (custom fields, pagination, permission filters, RSpec tests) and fixed a permission bug that hid projects from non-admin users.',
           'Built home UI in React, TypeScript, and TanStack Query on a webpack Module Federation host, including the project information, links, dates, and open-items cards, with Jest, React Testing Library, and Cypress tests. Made the new project overview the default, rolled out behind LaunchDarkly flags.',
           'Fixed keyboard and screen-reader issues across portfolio, project home, and card screens (landmarks, aria-current, keyboard-operable menus, accessible sliders); verified with VoiceOver and NVDA.',
           'Reviewed 1,000+ teammates’ pull requests since 2022 (330+ on home since June 2025) and contributed to the team’s Electron developer console for running micro-frontends locally with Docker.',
@@ -55,9 +56,10 @@ export const cvData: CVData = {
           'One of two main engineers on a NestJS service that seeds new customer accounts with sample projects tailored to company type, replacing generic demo data that implementation managers fixed by hand. Updated its design record from proof of concept to general availability.',
         ],
         es: [
-          'Escribí el plan e implementé en producción un control para pasar de la página de portafolio heredada a la nueva experiencia de inicio en el monolito de Ruby on Rails y la interfaz en React, con API de configuración y autorización, redireccionamientos compartidos y salvaguardas en actualizaciones masivas. Más del 80 % de los clientes de pago ya desactivó ambas páginas heredadas.',
+          'Escribí el plan e implementé en producción un control para pasar de la página de portafolio heredada a la nueva experiencia de inicio en Ruby on Rails y React, con API de configuración y autorización, redireccionamientos compartidos y salvaguardas en actualizaciones masivas. Más del 80 % de los clientes de pago ya desactivó ambas páginas heredadas.',
           'Migré las vistas de inicio de JSON estático al microservicio de inicio (Node.js/NestJS, DynamoDB) con inicialización incremental de datos, filtrado por habilitaciones y eventos de integración mediante un outbox transaccional con CDC de Debezium hacia Kafka. Ejecuté correcciones de datos en producción con jobs de Kubernetes controlados: primero en prueba y luego en vivo, región por región.',
-          'Desarrollé la interfaz de inicio con React, TypeScript y TanStack Query sobre un host de Module Federation de webpack, incluidas las tarjetas de información del proyecto, enlaces, fechas y elementos abiertos, con pruebas en Jest, React Testing Library y Cypress. Hice del nuevo resumen de proyecto la vista predeterminada, con despliegue mediante feature flags de LaunchDarkly.',
+          'Creé en Rails la búsqueda con Elasticsearch de los filtros del portafolio (permisos, paginación, RSpec) y corregí un error que ocultaba proyectos a usuarios no administradores.',
+          'Desarrollé la interfaz de inicio con React, TypeScript y TanStack Query sobre un host de Module Federation, incluidas las tarjetas de información del proyecto, enlaces, fechas y elementos abiertos, con pruebas en Jest, React Testing Library y Cypress. Hice del nuevo resumen de proyecto la vista predeterminada, con feature flags de LaunchDarkly.',
           'Corregí problemas de teclado y lectores de pantalla en portafolio, inicio de proyecto y tarjetas (landmarks, aria-current, menús operables con teclado, controles deslizantes accesibles); verifiqué con VoiceOver y NVDA.',
           'Revisé más de 1000 pull requests de compañeros desde 2022 (más de 330 en inicio desde junio de 2025) y contribuí a la consola de desarrollo en Electron del equipo para ejecutar micro-frontends en local con Docker.',
           'Pasé al frontend a finales de 2023: desarrollé partes centrales de la nueva página de inicio de proyecto en React con un nuevo endpoint en Rails y luego una guía de configuración habilitada para todas las cuentas en inglés en febrero de 2025, con validación de permisos y habilitaciones y caché en Redis.',
@@ -128,6 +130,7 @@ export const cvData: CVData = {
       'DynamoDB',
       'Kafka',
       'Redis',
+      'Elasticsearch',
       'AWS',
       'Terraform',
       'Kubernetes',
