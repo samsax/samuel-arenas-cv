@@ -46,7 +46,7 @@ export const cvData: CVData = {
       achievements: {
         en: [
           'Wrote the plan for and shipped an in-app toggle from the legacy portfolio page to the new home experience across the Ruby on Rails monolith and React UI, including a settings API with authorization, shared redirects, and bulk-update safeguards. Over 80% of paying customers have since turned both legacy pages off.',
-          'Owned the trigger logic and output schema of LLM agents in Procore’s in-app assistant, piloted with test accounts, and wrote the Python regression evaluation they had to pass before merging.',
+          'Owned the trigger logic and output schema of an LLM agent for support in Procore’s in-app assistant, piloted with test accounts, and wrote the Python regression evaluation it had to pass before merging.',
           'Moved home views from static JSON to the home microservice (Node.js/NestJS, DynamoDB) with delta-aware seeding, entitlement filtering, and integration events via a transactional outbox and Debezium CDC to Kafka. Ran production data fixes as gated Kubernetes jobs: dry run, then live, one region at a time.',
           'Built the Elasticsearch search endpoint behind the portfolio filters in the Rails monolith (custom fields, pagination, permission filters, RSpec tests) and fixed a permission bug that hid projects from non-admin users.',
           'Built home UI in React, TypeScript, and TanStack Query on a webpack Module Federation host, including the project information, links, dates, and open-items cards, with Jest, React Testing Library, and Cypress tests. Made the new project overview the default, rolled out behind LaunchDarkly flags.',
@@ -58,7 +58,7 @@ export const cvData: CVData = {
         ],
         es: [
           'Escribí el plan e implementé en producción un control para pasar de la página de portafolio heredada a la nueva experiencia de inicio en Ruby on Rails y React, con API de configuración y autorización, redireccionamientos compartidos y salvaguardas en actualizaciones masivas. Más del 80 % de los clientes de pago ya desactivó ambas páginas heredadas.',
-          'Definí la lógica de activación y el esquema de salida de agentes LLM en el asistente de Procore, en piloto con cuentas de prueba, y escribí en Python su evaluación de regresión previa al merge.',
+          'Definí la lógica de activación y el esquema de salida de un agente LLM de soporte en el asistente de Procore, en piloto con cuentas de prueba, y escribí en Python su evaluación de regresión previa al merge.',
           'Migré las vistas de inicio de JSON estático al microservicio de inicio (Node.js/NestJS, DynamoDB) con inicialización incremental de datos, filtrado por habilitaciones y eventos de integración mediante un outbox transaccional con CDC de Debezium hacia Kafka. Ejecuté correcciones de datos en producción con jobs de Kubernetes controlados: primero en prueba y luego en vivo, región por región.',
           'Creé en Rails la búsqueda con Elasticsearch de los filtros del portafolio (permisos, paginación, RSpec) y corregí un error que ocultaba proyectos a usuarios no administradores.',
           'Desarrollé la interfaz de inicio con React, TypeScript y TanStack Query sobre un host de Module Federation, incluidas las tarjetas de información del proyecto, enlaces, fechas y elementos abiertos, con pruebas en Jest, React Testing Library y Cypress. Hice del nuevo resumen de proyecto la vista predeterminada, con feature flags de LaunchDarkly.',
@@ -141,7 +141,7 @@ export const cvData: CVData = {
       'Cursor',
       'Claude Code',
       'GitHub Copilot',
-      'LLM agents',
+      'LLM agent',
     ],
     earlier: ['Python/Django', 'Kotlin', 'Java/Android', 'Vue.js', 'PostgreSQL', 'PHP', 'Stripe', 'GCP'],
   },
