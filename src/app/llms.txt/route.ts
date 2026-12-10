@@ -32,7 +32,12 @@ export function GET() {
     const items = projects.filter((project) => project.group === group.id);
     return [
       `### ${group.title.en}`,
-      ...items.map((project) => `- ${project.name.en}: ${project.summary.en} Stack: ${project.stack.join(', ')}.`),
+      ...items.map((project) => {
+        const links = (project.links ?? []).map((link) => `${link.label.en}: ${link.url}`);
+        return `- ${project.name.en}: ${project.summary.en} Stack: ${project.stack.join(', ')}.${
+          links.length > 0 ? ` ${links.join('; ')}.` : ''
+        }`;
+      }),
       '',
     ];
   });
@@ -49,7 +54,7 @@ export function GET() {
     `- LinkedIn: ${personal.linkedin}`,
     `- GitHub: ${personal.githubPersonal}`,
     `- Web: ${BASE_URL}/en (English), ${BASE_URL}/es (Spanish)`,
-    `- Projects: ${BASE_URL}/en/projects`,
+    `- Projects: ${BASE_URL}/en/projects (English), ${BASE_URL}/es/projects (Spanish)`,
     '',
     '## Experience',
     ...experienceBlocks.flatMap((block) => [block, '']),

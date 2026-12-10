@@ -45,6 +45,14 @@ describe('GET /llms.txt', () => {
       expect(text).toContain(`- ${project.name.en}: ${project.summary.en} Stack: ${project.stack.join(', ')}.`);
     }
     expect(text).toContain('https://samuel-arenas-cv.vercel.app/en/projects');
+    expect(text).toContain('https://samuel-arenas-cv.vercel.app/es/projects');
+  });
+
+  it('lists the links of personal projects', async () => {
+    const text = await GET().text();
+    for (const link of projects.flatMap((project) => project.links ?? [])) {
+      expect(text).toContain(`${link.label.en}: ${link.url}`);
+    }
   });
 
   it('points to both language versions of the site', async () => {

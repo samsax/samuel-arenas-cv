@@ -20,12 +20,12 @@ export function Navbar({ locale }: NavbarProps) {
 
   return (
     <nav className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-zinc-200 no-print transition-all">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2 flex items-center justify-between gap-2 sm:gap-4">
         <Link
           href="/"
-          className="flex flex-col text-left group"
+          className="flex min-w-0 flex-col text-left group"
         >
-          <span className="font-bold text-zinc-900 group-hover:text-blue-600 transition-colors text-base sm:text-lg">
+          <span className="font-bold text-zinc-900 group-hover:text-blue-600 transition-colors text-sm sm:text-lg">
             {cvData.personal.fullName}
           </span>
           <span className="text-xs text-zinc-500 hidden sm:inline">
@@ -33,7 +33,7 @@ export function Navbar({ locale }: NavbarProps) {
           </span>
         </Link>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <ul className="flex items-center gap-1 text-xs sm:text-sm font-medium">
             {pages.map((page) => {
               const isCurrent = pathname === page.href;
@@ -69,10 +69,10 @@ export function Navbar({ locale }: NavbarProps) {
           <Link
             href={pathname}
             locale={targetLocale}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition-colors"
+            className="inline-flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition-colors"
             aria-label={isEs ? 'Switch to English' : 'Cambiar a Español'}
           >
-            <span>🌐</span>
+            <span className="hidden sm:inline" aria-hidden="true">🌐</span>
             <span>{isEs ? 'English' : 'Español'}</span>
           </Link>
         </div>

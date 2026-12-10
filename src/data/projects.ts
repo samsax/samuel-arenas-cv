@@ -1,7 +1,14 @@
 import { cvData } from './cv-data';
-import type { Project, ProjectGroup } from './types';
+import type { ExperienceItem, Project, ProjectGroup } from './types';
 
-const [fullStackLabs, dataHome] = cvData.experience;
+export function findExperience(id: string): ExperienceItem {
+  const item = cvData.experience.find((experience) => experience.id === id);
+  if (!item) throw new Error(`No CV experience with id "${id}"`);
+  return item;
+}
+
+const fullStackLabs = findExperience('fullstack-labs');
+const dataHome = findExperience('datahome');
 
 // Group dates come from the CV so the two pages cannot drift apart.
 export const projectGroups: ProjectGroup[] = [
@@ -37,7 +44,7 @@ export const projects: Project[] = [
     name: { en: 'Legacy portfolio to new home toggle', es: 'Cambio del portafolio heredado al nuevo inicio' },
     summary: {
       en: 'Wrote the plan for and shipped an in-app toggle from the legacy portfolio page to the new home experience, with a settings API with authorization, shared redirects, and bulk-update safeguards. Over 80% of paying customers have since turned both legacy pages off.',
-      es: 'Escribí el plan e implementé un control para pasar de la página de portafolio heredada a la nueva experiencia de inicio, con API de configuración y autorización, redireccionamientos compartidos y salvaguardas en actualizaciones masivas. Más del 80 % de los clientes de pago ya desactivó ambas páginas heredadas.',
+      es: 'Escribí el plan e implementé un control para pasar de la página de portafolio heredada a la nueva experiencia de inicio, con API de configuración y autorización, redireccionamientos compartidos y salvaguardas en actualizaciones masivas. Más del 80 % de los clientes de pago ya desactivaron ambas páginas heredadas.',
     },
     stack: ['Ruby on Rails', 'React', 'TypeScript'],
   },
@@ -167,7 +174,6 @@ export const projects: Project[] = [
     },
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'next-intl', 'Vitest', 'Playwright'],
     links: [
-      { label: { en: 'Live site', es: 'Sitio' }, url: 'https://samuel-arenas-cv.vercel.app' },
       { label: { en: 'Source code', es: 'Código fuente' }, url: 'https://github.com/samsax/samuel-arenas-cv' },
     ],
   },

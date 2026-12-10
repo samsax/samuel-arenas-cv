@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { collectStrings, findForbiddenTerms } from '@/test/public-copy';
 import { cvData } from './cv-data';
-import { projectGroups, projects } from './projects';
+import { findExperience, projectGroups, projects } from './projects';
 
 describe('projects public copy', () => {
   it('does not name internal products, work hours or the professional GitHub account', () => {
@@ -18,6 +18,18 @@ describe('projects public copy', () => {
 });
 
 describe('projects data', () => {
+  it('finds CV experience by id, not by position', () => {
+    expect(findExperience('fullstack-labs').company.en).toBe('FullStack Labs');
+    expect(findExperience('datahome').company.en).toContain('DataHome');
+    expect(() => findExperience('missing')).toThrow();
+  });
+
+  it('gives every CV experience a unique id', () => {
+    const ids = cvData.experience.map((item) => item.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+
   it('has unique slugs that are safe to use in URLs', () => {
     const slugs = projects.map((project) => project.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
@@ -44,8 +56,9 @@ describe('projects data', () => {
     const byId = Object.fromEntries(projectGroups.map((group) => [group.id, group]));
     expect(byId.procore.startDate).toBe('2022-01');
     expect(byId.procore.endDate).toBeNull();
-    expect(byId.datahome.startDate).toBe(cvData.experience[1].roles.at(-1)!.startDate);
-    expect(byId.datahome.endDate).toBe(cvData.experience[1].roles[0].endDate);
+    const dataHome = findExperience('datahome');
+    expect(byId.datahome.startDate).toBe(dataHome.roles.at(-1)!.startDate);
+    expect(byId.datahome.endDate).toBe(dataHome.roles[0].endDate);
     expect(byId.university.endDate).toBe(cvData.education.endDate);
   });
 });

@@ -23,6 +23,10 @@ for (const locale of ['en', 'es'] as const) {
       await expect(page).toHaveURL(new RegExp(`/${locale}$`));
     });
 
+    test('does not show the Print button, which only covers the CV', async ({ page }) => {
+      await expect(page.getByRole('navigation').getByRole('button', { name: /Print|Imprimir/ })).toHaveCount(0);
+    });
+
     test('the language switch stays on the projects page', async ({ page }) => {
       await page.getByRole('link', { name: locale === 'en' ? 'Cambiar a Español' : 'Switch to English' }).click();
       await expect(page).toHaveURL(new RegExp(`/${locale === 'en' ? 'es' : 'en'}/projects$`));

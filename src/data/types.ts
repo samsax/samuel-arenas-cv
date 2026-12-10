@@ -30,6 +30,8 @@ export interface PersonalInfo {
 }
 
 export interface ExperienceItem {
+  /** Stable id, so other pages can look up an entry without relying on its position. */
+  id: string;
   company: { en: string; es: string };
   location: { en: string; es: string };
   roles: Role[];

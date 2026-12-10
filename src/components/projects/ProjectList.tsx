@@ -19,13 +19,17 @@ export function ProjectList({ locale }: ProjectListProps) {
         if (items.length === 0) return null;
 
         return (
-          <Section key={group.id} id={group.id} title={group.title[lang]}>
-            {group.startDate && (
-              <p className="-mt-3 mb-4 text-xs text-zinc-500 font-mono">
-                {formatMonthYear(group.startDate, locale)} –{' '}
-                {group.endDate ? formatMonthYear(group.endDate, locale) : isEs ? 'Presente' : 'Present'}
-              </p>
-            )}
+          <Section
+            key={group.id}
+            id={group.id}
+            title={group.title[lang]}
+            subtitle={
+              group.startDate &&
+              `${formatMonthYear(group.startDate, locale)} – ${
+                group.endDate ? formatMonthYear(group.endDate, locale) : isEs ? 'Presente' : 'Present'
+              }`
+            }
+          >
             <div className="grid gap-4 sm:grid-cols-2">
               {items.map((project) => (
                 <article
@@ -42,12 +46,14 @@ export function ProjectList({ locale }: ProjectListProps) {
                       </li>
                     ))}
                   </ul>
-                  {project.links && (
+                  {project.links && project.links.length > 0 && (
                     <p className="mt-4 flex flex-wrap gap-4 text-sm">
                       {project.links.map((link) => (
                         <a
                           key={link.url}
                           href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           aria-label={`${link.label[lang]}: ${project.name[lang]}`}
                           className="font-medium text-blue-700 underline underline-offset-2 hover:text-blue-900"
                         >
