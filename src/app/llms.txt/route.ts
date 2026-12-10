@@ -1,4 +1,5 @@
 import { cvData } from '@/data/cv-data';
+import { projectGroups, projects } from '@/data/projects';
 import { formatMonthYear } from '@/lib/format-date';
 
 export const dynamic = 'force-static';
@@ -27,6 +28,15 @@ export function GET() {
     ].join('\n'),
   );
 
+  const projectLines = projectGroups.flatMap((group) => {
+    const items = projects.filter((project) => project.group === group.id);
+    return [
+      `### ${group.title.en}`,
+      ...items.map((project) => `- ${project.name.en}: ${project.summary.en} Stack: ${project.stack.join(', ')}.`),
+      '',
+    ];
+  });
+
   const body = [
     `# ${personal.fullName} — ${personal.title.en}`,
     '',
@@ -39,9 +49,12 @@ export function GET() {
     `- LinkedIn: ${personal.linkedin}`,
     `- GitHub: ${personal.githubPersonal}`,
     `- Web: ${BASE_URL}/en (English), ${BASE_URL}/es (Spanish)`,
+    `- Projects: ${BASE_URL}/en/projects`,
     '',
     '## Experience',
     ...experienceBlocks.flatMap((block) => [block, '']),
+    '## Projects',
+    ...projectLines,
     '## Skills',
     `- Now: ${skills.now.join(', ')}`,
     `- Earlier: ${skills.earlier.join(', ')}`,

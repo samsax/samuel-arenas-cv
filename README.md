@@ -40,7 +40,8 @@ samuel-arenas-cv/
 │   ├── app/
 │   │   ├── [locale]/
 │   │   │   ├── layout.tsx     # Locale layout with Schema.org JSON-LD & OG tags
-│   │   │   └── page.tsx       # Main CV page (Server Component)
+│   │   │   ├── page.tsx       # Main CV page (Server Component)
+│   │   │   └── projects/page.tsx  # Projects page, grouped by employer
 │   │   ├── llms.txt/route.ts  # /llms.txt generated from cv-data.ts
 │   │   ├── sitemap.ts         # /sitemap.xml (en and es, with hreflang alternates)
 │   │   ├── globals.css        # Tailwind CSS and print stylesheet
@@ -48,10 +49,12 @@ samuel-arenas-cv/
 │   │   └── page.tsx           # Default redirect to /en
 │   ├── components/
 │   │   ├── cv/                # Domain CV components (Header, Experience, Skills...)
+│   │   ├── projects/          # Project list for the projects page
 │   │   ├── layout/            # Navbar with language toggle, Footer
 │   │   └── ui/                # Reusable UI primitives (Section, Badge)
 │   ├── data/
 │   │   ├── cv-data.ts         # Single source of truth for CV data
+│   │   ├── projects.ts        # Projects shown on /projects and in llms.txt
 │   │   └── types.ts           # TypeScript interfaces
 │   ├── i18n/
 │   │   ├── routing.ts         # Supported locales (en, es)

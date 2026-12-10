@@ -4,6 +4,11 @@ import React from 'react';
 import { usePathname, Link } from '@/i18n/navigation';
 import { cvData } from '@/data/cv-data';
 
+const pages = [
+  { href: '/', label: { en: 'CV', es: 'CV' } },
+  { href: '/projects', label: { en: 'Projects', es: 'Proyectos' } },
+] as const;
+
 interface NavbarProps {
   locale: string;
 }
@@ -28,16 +33,37 @@ export function Navbar({ locale }: NavbarProps) {
           </span>
         </Link>
 
-        <div className="flex items-center gap-3">
-          {/* Print Quick Action */}
-          <button
-            onClick={() => window.print()}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md text-zinc-700 bg-zinc-100 hover:bg-zinc-200 border border-zinc-300 transition-colors"
-            title={isEs ? 'Imprimir CV' : 'Print CV'}
-          >
-            <span>🖨️</span>
-            <span>{isEs ? 'Imprimir' : 'Print'}</span>
-          </button>
+        <div className="flex items-center gap-2 sm:gap-3">
+          <ul className="flex items-center gap-1 text-xs sm:text-sm font-medium">
+            {pages.map((page) => {
+              const isCurrent = pathname === page.href;
+              return (
+                <li key={page.href}>
+                  <Link
+                    href={page.href}
+                    aria-current={isCurrent ? 'page' : undefined}
+                    className={`px-2 py-1.5 rounded-md transition-colors ${
+                      isCurrent ? 'text-blue-700 bg-blue-50' : 'text-zinc-700 hover:bg-zinc-100'
+                    }`}
+                  >
+                    {isEs ? page.label.es : page.label.en}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+
+          {/* Print Quick Action (the PDF and print styles only cover the CV page) */}
+          {pathname === '/' && (
+            <button
+              onClick={() => window.print()}
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md text-zinc-700 bg-zinc-100 hover:bg-zinc-200 border border-zinc-300 transition-colors"
+              title={isEs ? 'Imprimir CV' : 'Print CV'}
+            >
+              <span>🖨️</span>
+              <span>{isEs ? 'Imprimir' : 'Print'}</span>
+            </button>
+          )}
 
           {/* Language Switcher */}
           <Link

@@ -87,3 +87,29 @@ export interface Language {
     es: string;
   };
 }
+
+export type ProjectGroupId = 'procore' | 'datahome' | 'university' | 'personal';
+
+export interface ProjectGroup {
+  id: ProjectGroupId;
+  title: { en: string; es: string };
+  /** ISO year-month. Omitted for personal projects. */
+  startDate?: string;
+  /** ISO year-month, or `null` while ongoing. */
+  endDate?: string | null;
+}
+
+export interface ProjectLink {
+  label: { en: string; es: string };
+  url: string;
+}
+
+export interface Project {
+  /** Unique, URL-safe id. */
+  slug: string;
+  group: ProjectGroupId;
+  name: { en: string; es: string };
+  summary: { en: string; es: string };
+  stack: string[];
+  links?: ProjectLink[];
+}
