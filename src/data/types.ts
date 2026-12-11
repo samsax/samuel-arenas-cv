@@ -30,6 +30,8 @@ export interface PersonalInfo {
 }
 
 export interface ExperienceItem {
+  /** Stable id, so other pages can look up an entry without relying on its position. */
+  id: string;
   company: { en: string; es: string };
   location: { en: string; es: string };
   roles: Role[];
@@ -86,6 +88,32 @@ export interface Language {
     en: string;
     es: string;
   };
+}
+
+export type ProjectGroupId = 'procore' | 'datahome' | 'university' | 'personal';
+
+export interface ProjectGroup {
+  id: ProjectGroupId;
+  title: { en: string; es: string };
+  /** ISO year-month. Omitted for personal projects. */
+  startDate?: string;
+  /** ISO year-month, or `null` while ongoing. */
+  endDate?: string | null;
+}
+
+export interface ProjectLink {
+  label: { en: string; es: string };
+  url: string;
+}
+
+export interface Project {
+  /** Unique, URL-safe id. */
+  slug: string;
+  group: ProjectGroupId;
+  name: { en: string; es: string };
+  summary: { en: string; es: string };
+  stack: string[];
+  links?: ProjectLink[];
 }
 
 /** A headline number on the impact page. */

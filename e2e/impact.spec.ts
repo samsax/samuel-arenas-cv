@@ -45,7 +45,7 @@ for (const locale of ['en', 'es'] as const) {
 }
 
 test('no other page links to the hidden impact page', async ({ page }) => {
-  for (const path of ['/en', '/es']) {
+  for (const path of ['/en', '/es', '/en/projects', '/es/projects']) {
     await page.goto(path);
     await expect(page.locator('a[href*="/impact"]')).toHaveCount(0);
   }

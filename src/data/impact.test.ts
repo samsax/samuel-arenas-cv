@@ -5,7 +5,7 @@ import { collectStrings, findForbiddenTerms } from '@/test/public-copy';
 
 describe('impact data', () => {
   it('starts when the Procore work started on the CV', () => {
-    const fullStackLabs = cvData.experience.find((item) => item.company.en === 'FullStack Labs')!;
+    const fullStackLabs = cvData.experience.find((item) => item.id === 'fullstack-labs')!;
     expect(impactStart).toBe(fullStackLabs.roles.at(-1)!.startDate);
   });
 

@@ -19,6 +19,7 @@ export const cvData: CVData = {
 
   experience: [
     {
+      id: 'fullstack-labs',
       company: { en: 'FullStack Labs', es: 'FullStack Labs' },
       location: { en: 'Remote from Colombia · Procore (US client)', es: 'Remoto desde Colombia · Procore (cliente de EE. UU.)' },
       roles: [
@@ -71,6 +72,7 @@ export const cvData: CVData = {
       },
     },
     {
+      id: 'datahome',
       company: { en: 'DataHome, S. de R.L. de C.V.', es: 'DataHome, S. de R.L. de C.V.' },
       location: { en: 'Villahermosa, Tabasco, México', es: 'Villahermosa, Tabasco, México' },
       roles: [

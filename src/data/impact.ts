@@ -1,5 +1,5 @@
-import { cvData } from './cv-data';
-import type { ExperienceItem, ImpactData } from './types';
+import { findExperience } from './projects';
+import type { ImpactData } from './types';
 import { formatMonthYear } from '@/lib/format-date';
 
 /*
@@ -15,13 +15,7 @@ import { formatMonthYear } from '@/lib/format-date';
  * - Jira: resolved tickets assigned to the owner, by resolution date.
  */
 
-function findExperience(company: string): ExperienceItem {
-  const item = cvData.experience.find((experience) => experience.company.en === company);
-  if (!item) throw new Error(`No CV experience at "${company}"`);
-  return item;
-}
-
-const fullStackLabs = findExperience('FullStack Labs');
+const fullStackLabs = findExperience('fullstack-labs');
 const seniorSince = fullStackLabs.roles[0].startDate;
 
 export const impactStart = fullStackLabs.roles.at(-1)!.startDate;

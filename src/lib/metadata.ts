@@ -54,14 +54,49 @@ export function generateMetadata(locale: string): Metadata {
   };
 }
 
+export function generateProjectsMetadata(locale: string): Metadata {
+  const isEs = locale === 'es';
+  const { fullName } = cvData.personal;
+  const title = `${isEs ? 'Proyectos' : 'Projects'} | ${fullName}`;
+  const description = isEs
+    ? `Proyectos de ${fullName}: Procore (a través de FullStack Labs), DataHome, universidad y personales.`
+    : `Projects by ${fullName}: Procore (through FullStack Labs), DataHome, university, and personal work.`;
+  const url = `${BASE_URL}/${locale}/projects`;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: `${fullName} — CV`,
+      locale: isEs ? 'es_CO' : 'en_US',
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary',
+      title,
+      description,
+    },
+    alternates: {
+      canonical: url,
+      languages: {
+        en: `${BASE_URL}/en/projects`,
+        es: `${BASE_URL}/es/projects`,
+      },
+    },
+  };
+}
+
 /**
  * Metadata for the hidden /impact page. It is shared by URL only, so search
  * engines must not index it or follow its links.
  */
 export function generateImpactMetadata(locale: string): Metadata {
   const isEs = locale === 'es';
-  const { personal } = cvData;
-  const title = `${isEs ? 'Impacto' : 'Impact'} | ${personal.fullName}`;
+  const { fullName } = cvData.personal;
+  const title = `${isEs ? 'Impacto' : 'Impact'} | ${fullName}`;
   const description = isEs
     ? 'Mi trabajo en números: pull requests, revisiones y tickets de Jira por año.'
     : 'My work in numbers: pull requests, reviews and Jira tickets per year.';
@@ -74,9 +109,9 @@ export function generateImpactMetadata(locale: string): Metadata {
       title,
       description,
       url,
-      siteName: `${personal.fullName} — CV`,
+      siteName: `${fullName} — CV`,
       locale: isEs ? 'es_CO' : 'en_US',
-      type: 'profile',
+      type: 'website',
     },
     twitter: {
       card: 'summary',
