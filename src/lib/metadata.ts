@@ -88,3 +88,46 @@ export function generateProjectsMetadata(locale: string): Metadata {
     },
   };
 }
+
+/**
+ * Metadata for the hidden /impact page. It is shared by URL only, so search
+ * engines must not index it or follow its links.
+ */
+export function generateImpactMetadata(locale: string): Metadata {
+  const isEs = locale === 'es';
+  const { fullName } = cvData.personal;
+  const title = `${isEs ? 'Impacto' : 'Impact'} | ${fullName}`;
+  const description = isEs
+    ? 'Mi trabajo en números: pull requests, revisiones y tickets de Jira por año.'
+    : 'My work in numbers: pull requests, reviews and Jira tickets per year.';
+  const url = `${BASE_URL}/${locale}/impact`;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: `${fullName} — CV`,
+      locale: isEs ? 'es_CO' : 'en_US',
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary',
+      title,
+      description,
+    },
+    alternates: {
+      canonical: url,
+      languages: {
+        en: `${BASE_URL}/en/impact`,
+        es: `${BASE_URL}/es/impact`,
+      },
+    },
+    robots: {
+      index: false,
+      follow: false,
+    },
+  };
+}

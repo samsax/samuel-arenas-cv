@@ -24,6 +24,10 @@ describe('sitemap', () => {
     }
   });
 
+  it('does not list the hidden impact page', () => {
+    expect(entries.map((entry) => entry.url).join(' ')).not.toContain('/impact');
+  });
+
   it('does not list the root path, which only redirects', () => {
     expect(entries.map((entry) => entry.url)).not.toContain(`${BASE_URL}/`);
   });

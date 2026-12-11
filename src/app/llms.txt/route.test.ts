@@ -64,4 +64,8 @@ describe('GET /llms.txt', () => {
   it('contains no forbidden public terms', async () => {
     expect(findForbiddenTerms(await GET().text())).toEqual([]);
   });
+
+  it('does not mention the hidden impact page', async () => {
+    expect(await GET().text()).not.toContain('/impact');
+  });
 });
