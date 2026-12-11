@@ -87,3 +87,32 @@ export interface Language {
     es: string;
   };
 }
+
+/** A headline number on the impact page. */
+export interface ImpactStat {
+  id: string;
+  /** Exact count from the source. */
+  value: number;
+  /**
+   * Round down to a multiple of this and show it with a "+" (577 with 10 shows "570+").
+   * Omit to show the exact value.
+   */
+  roundDownTo?: number;
+  label: { en: string; es: string };
+}
+
+/** One count per calendar year, for the per-year charts. */
+export interface ImpactSeries {
+  id: string;
+  title: { en: string; es: string };
+  /** Must add up to the `value` of the stat with the same id. */
+  perYear: { year: number; value: number }[];
+}
+
+export interface ImpactData {
+  /** ISO date the numbers were collected, e.g. `2026-12-11`. */
+  asOf: string;
+  stats: ImpactStat[];
+  series: ImpactSeries[];
+  highlights: { en: string; es: string }[];
+}

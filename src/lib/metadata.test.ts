@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { cvData } from '@/data/cv-data';
 import { findForbiddenTerms } from '@/test/public-copy';
-import { BASE_URL, generateMetadata } from './metadata';
+import { BASE_URL, generateImpactMetadata, generateMetadata } from './metadata';
 
 describe('generateMetadata', () => {
   it('builds the English title, description and Open Graph locale', () => {
@@ -38,5 +38,29 @@ describe('generateMetadata', () => {
 
   it.each(['en', 'es'])('contains no forbidden public terms (%s)', (locale) => {
     expect(findForbiddenTerms(JSON.stringify(generateMetadata(locale)))).toEqual([]);
+  });
+});
+
+describe('generateImpactMetadata', () => {
+  it.each([
+    ['en', 'Impact | Samuel David Arenas Pareja'],
+    ['es', 'Impacto | Samuel David Arenas Pareja'],
+  ])('builds the title (%s)', (locale, title) => {
+    expect(generateImpactMetadata(locale).title).toBe(title);
+  });
+
+  it.each(['en', 'es'])('points the canonical URL and alternates at the impact page (%s)', (locale) => {
+    expect(generateImpactMetadata(locale).alternates).toEqual({
+      canonical: `${BASE_URL}/${locale}/impact`,
+      languages: { en: `${BASE_URL}/en/impact`, es: `${BASE_URL}/es/impact` },
+    });
+  });
+
+  it('keeps the hidden page out of search engines', () => {
+    expect(generateImpactMetadata('en').robots).toEqual({ index: false, follow: false });
+  });
+
+  it.each(['en', 'es'])('contains no forbidden public terms (%s)', (locale) => {
+    expect(findForbiddenTerms(JSON.stringify(generateImpactMetadata(locale)))).toEqual([]);
   });
 });
