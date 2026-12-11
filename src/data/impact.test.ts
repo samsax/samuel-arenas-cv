@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { cvData } from './cv-data';
-import { homeTeamSince, impact, impactStart, seriesTotal } from './impact';
+import { homeTeamSince, impact, impactStart, jiraTicketsByTeam, seriesTotal } from './impact';
 import { collectStrings, findForbiddenTerms } from '@/test/public-copy';
 
 const fullStackLabs = cvData.experience.find((item) => item.id === 'fullstack-labs')!;
@@ -20,6 +20,13 @@ describe('impact data', () => {
     expect(seriesTotal('reviews')).toBe(1052);
     expect(seriesTotal('jira-tickets')).toBe(604);
     expect(() => seriesTotal('nope')).toThrow('No impact series with id "nope"');
+  });
+
+  it('splits every Jira ticket between the two teams', () => {
+    expect(jiraTicketsByTeam.onboarding + jiraTicketsByTeam.home).toBe(seriesTotal('jira-tickets'));
+    const highlight = impact.highlights.find((item) => item.en.startsWith('Resolved'))!;
+    expect(highlight.en).toContain(`${jiraTicketsByTeam.onboarding} Jira tickets on the onboarding team`);
+    expect(highlight.en).toContain(`${jiraTicketsByTeam.home} on the home team`);
   });
 
   it('shows the reviews per merged pull request ratio', () => {

@@ -80,6 +80,12 @@ const series: ImpactSeries[] = [
   },
 ];
 
+/**
+ * Resolved Jira tickets per team. Home includes 4 tickets from the production-defects
+ * board, all home team work resolved in 2026. Must add up to the Jira series total.
+ */
+export const jiraTicketsByTeam = { onboarding: 489, home: 115 };
+
 /** Sum of a series over all years. */
 export function seriesTotal(id: string): number {
   const found = series.find((item) => item.id === id);
@@ -132,8 +138,8 @@ export const impact: ImpactData = {
       es: 'Pasé al monolito de Ruby on Rails: 3 pull requests fusionados en 2022, 32 en 2026.',
     },
     {
-      en: 'Resolved 489 Jira tickets on the onboarding team (2022 – mid-2025) and 111 on the home team (since June 2025).',
-      es: 'Resolví 489 tickets de Jira en el equipo de onboarding (2022 – mediados de 2025) y 111 en el equipo de inicio (desde junio de 2025).',
+      en: `Resolved ${jiraTicketsByTeam.onboarding} Jira tickets on the onboarding team (2022 – mid-2025) and ${jiraTicketsByTeam.home} on the home team (since June 2025).`,
+      es: `Resolví ${jiraTicketsByTeam.onboarding} tickets de Jira en el equipo de onboarding (2022 – mediados de 2025) y ${jiraTicketsByTeam.home} en el equipo de inicio (desde junio de 2025).`,
     },
     {
       en: `Promoted from mid-level to senior software engineer in ${formatMonthYear(seniorSince, 'en', 'long')}.`,
