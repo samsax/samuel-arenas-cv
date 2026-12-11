@@ -21,25 +21,31 @@ export function scaleTicks(max: number): number[] {
 }
 
 /**
- * Small multiples: one column chart per series, all on the same y-scale so the
- * heights compare across charts. Only the peak is labeled; hover shows the rest,
- * and the table below lists every value.
+ * Small multiples: one column chart per charted series, all on the same y-scale so
+ * the heights compare across charts. Only the peak is labeled; hover shows the rest.
+ * Milestones sit under their year, and a series note explains its shape.
+ * The table below lists every series, charted or not.
  */
 export function YearCharts({ series, locale }: YearChartsProps) {
   const isEs = locale === 'es';
   const lang = isEs ? 'es' : 'en';
-  const max = scaleMax(series);
+  const charted = series.filter((s) => s.charted);
+  const max = scaleMax(charted);
   const ticks = scaleTicks(max);
   const years = series[0]?.perYear.map((point) => point.year) ?? [];
   const perYearLabel = isEs ? 'por año' : 'per year';
 
   return (
     <>
-      <div className="grid gap-8 sm:grid-cols-3 sm:gap-6">
-        {series.map((s) => {
+      <div className="grid gap-10 sm:grid-cols-2 sm:gap-8">
+        {charted.map((s) => {
           const peak = Math.max(...s.perYear.map((point) => point.value));
+          const milestoneIn = (year: number) => s.milestones?.find((milestone) => milestone.year === year);
           const description = `${s.title[lang]} ${perYearLabel}: ${s.perYear
-            .map((point) => `${point.year}: ${formatCount(point.value, locale)}`)
+            .map((point) => {
+              const milestone = milestoneIn(point.year);
+              return `${point.year}: ${formatCount(point.value, locale)}${milestone ? ` (${milestone.label[lang]})` : ''}`;
+            })
             .join(', ')}`;
 
           return (
@@ -72,11 +78,11 @@ export function YearCharts({ series, locale }: YearChartsProps) {
                           style={{ bottom: `${(tick / max) * 100}%` }}
                         />
                       ))}
-                    <div className="absolute inset-0 flex items-end justify-around">
+                    <div className="absolute inset-0 flex items-end">
                       {s.perYear.map((point) => (
-                        <div key={point.year} className="group relative flex h-full w-6 items-end justify-center">
+                        <div key={point.year} className="group relative flex h-full flex-1 items-end justify-center">
                           <div
-                            className="w-full rounded-t bg-blue-600 transition-colors group-hover:bg-blue-500"
+                            className="w-6 rounded-t bg-blue-600 transition-colors group-hover:bg-blue-500"
                             style={{ height: `${(point.value / max) * 100}%` }}
                           />
                           {point.value === peak && (
@@ -98,16 +104,25 @@ export function YearCharts({ series, locale }: YearChartsProps) {
                       ))}
                     </div>
                   </div>
-                  {/* X-axis years */}
-                  <div className="mt-1.5 flex justify-around text-[11px] tabular-nums text-zinc-500">
-                    {s.perYear.map((point) => (
-                      <span key={point.year} className="w-6 text-center">
-                        {point.year}
-                      </span>
-                    ))}
+                  {/* X-axis years, with any milestone under its year */}
+                  <div className="mt-1.5 flex text-[11px] text-zinc-500">
+                    {s.perYear.map((point) => {
+                      const milestone = milestoneIn(point.year);
+                      return (
+                        <div key={point.year} className="flex-1 px-0.5 text-center">
+                          <span className="tabular-nums">{point.year}</span>
+                          {milestone && (
+                            <span className="mt-1 block border-t border-zinc-300 pt-1 leading-tight text-zinc-700">
+                              {milestone.label[lang]}
+                            </span>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
+              {s.note && <p className="mt-4 text-xs leading-relaxed text-zinc-600">{s.note[lang]}</p>}
             </figure>
           );
         })}

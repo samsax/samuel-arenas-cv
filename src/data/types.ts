@@ -116,30 +116,49 @@ export interface Project {
   links?: ProjectLink[];
 }
 
-/** A headline number on the impact page. */
+/** The one outcome the impact page leads with, shown as a large figure. */
+export interface ImpactHero {
+  /** The figure as shown, e.g. `80%+`. */
+  value: { en: string; es: string };
+  /** Completes the figure, e.g. "of paying customers ...". */
+  label: { en: string; es: string };
+}
+
+/** A number in the impact page's tile row. */
 export interface ImpactStat {
   id: string;
-  /** Exact count from the source. */
   value: number;
   /**
    * Round down to a multiple of this and show it with a "+" (577 with 10 shows "570+").
    * Omit to show the exact value.
    */
   roundDownTo?: number;
+  /** Show this many decimals, rounded down (1.82 with 1 shows "1.8"). */
+  decimals?: number;
   label: { en: string; es: string };
 }
 
-/** One count per calendar year, for the per-year charts. */
+/** Something that happened in a given year, shown under that year's column. */
+export interface ImpactMilestone {
+  year: number;
+  label: { en: string; es: string };
+}
+
+/** One count per calendar year. Every series is in the table; `charted` ones also get a chart. */
 export interface ImpactSeries {
   id: string;
   title: { en: string; es: string };
-  /** Must add up to the `value` of the stat with the same id. */
   perYear: { year: number; value: number }[];
+  charted: boolean;
+  milestones?: ImpactMilestone[];
+  /** Context shown under the chart, e.g. why a year stands out. */
+  note?: { en: string; es: string };
 }
 
 export interface ImpactData {
   /** ISO date the numbers were collected, e.g. `2026-12-11`. */
   asOf: string;
+  hero: ImpactHero;
   stats: ImpactStat[];
   series: ImpactSeries[];
   highlights: { en: string; es: string }[];

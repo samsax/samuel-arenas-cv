@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatCount, formatStat } from './format-number';
+import { formatCount, formatDecimal, formatStat } from './format-number';
 
 describe('formatCount', () => {
   it('groups thousands with a comma in English', () => {
@@ -25,5 +25,20 @@ describe('formatStat', () => {
 
   it('shows the exact value without a rounding step', () => {
     expect(formatStat(47, 'en')).toBe('47');
+  });
+});
+
+describe('formatDecimal', () => {
+  it('rounds down to the given decimals', () => {
+    expect(formatDecimal(1052 / 577, 'en', 1)).toBe('1.8');
+    expect(formatDecimal(1.89, 'en', 1)).toBe('1.8');
+  });
+
+  it('uses a decimal comma in Spanish', () => {
+    expect(formatDecimal(1052 / 577, 'es', 1)).toBe('1,8');
+  });
+
+  it('keeps a trailing zero', () => {
+    expect(formatDecimal(2, 'en', 1)).toBe('2.0');
   });
 });

@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
+import { cvData } from '@/data/cv-data';
 import { impact } from '@/data/impact';
 import { findForbiddenTerms } from '@/test/public-copy';
 import ImpactPage, { generateMetadata } from './page';
@@ -14,6 +15,12 @@ async function renderPage(locale: string) {
 }
 
 describe('impact page', () => {
+  it('leads with the customer outcome', async () => {
+    await renderPage('en');
+    expect(screen.getByText('80%+')).toBeTruthy();
+    expect(screen.getByText(impact.hero.label.en)).toBeTruthy();
+  });
+
   it('renders the English headings, stats and highlights', async () => {
     const { container } = await renderPage('en');
     expect(screen.getByRole('heading', { level: 1, name: 'Impact' })).toBeTruthy();
@@ -22,7 +29,8 @@ describe('impact page', () => {
     }
     expect(screen.getByText('570+')).toBeTruthy();
     expect(screen.getByText('1,000+')).toBeTruthy();
-    expect(screen.getByText('600+')).toBeTruthy();
+    expect(screen.getByText('1.8')).toBeTruthy();
+    expect(screen.queryByText('600+')).toBeNull();
     for (const highlight of impact.highlights) expect(screen.getByText(highlight.en)).toBeTruthy();
     expect(container.textContent).toContain('Jan 2022 – Dec 2026');
   });
@@ -31,16 +39,24 @@ describe('impact page', () => {
     await renderPage('es');
     expect(screen.getByRole('heading', { level: 1, name: 'Impacto' })).toBeTruthy();
     expect(screen.getByText('1000+')).toBeTruthy();
+    expect(screen.getByText('1,8')).toBeTruthy();
+    expect(screen.getByText('80 %+')).toBeTruthy();
     for (const highlight of impact.highlights) expect(screen.getByText(highlight.es)).toBeTruthy();
   });
 
-  it('describes every chart to screen readers with all its values', async () => {
+  it('charts reviews and merged pull requests, with values and milestones for screen readers', async () => {
     await renderPage('en');
     const charts = screen.getAllByRole('img');
-    expect(charts).toHaveLength(impact.series.length);
-    expect(charts[0].getAttribute('aria-label')).toBe(
+    expect(charts.map((chart) => chart.getAttribute('aria-label'))).toEqual([
+      'Pull requests reviewed per year: 2022: 74, 2023: 230, 2024: 339 (Promoted to senior), 2025: 244 (Joined the home team), 2026: 165',
       'Merged pull requests per year: 2022: 68, 2023: 194, 2024: 116, 2025: 94, 2026: 105',
-    );
+    ]);
+  });
+
+  it('explains the 2023 peak in merged pull requests under its chart', async () => {
+    await renderPage('en');
+    const note = impact.series.find((series) => series.id === 'merged-prs')!.note!;
+    expect(screen.getByText(note.en)).toBeTruthy();
   });
 
   it('lists every per-year value in the table view', async () => {
@@ -48,12 +64,20 @@ describe('impact page', () => {
     const table = screen.getByRole('table', { hidden: true });
     const rows = within(table).getAllByRole('row', { hidden: true });
     expect(rows).toHaveLength(1 + impact.series[0].perYear.length);
-    expect(rows[2].textContent).toBe('2023194230170');
+    expect(rows[0].textContent).toBe('YearPull requests reviewedMerged pull requestsJira tickets resolved');
+    expect(rows[2].textContent).toBe('2023230194170');
   });
 
-  it('has no links to other pages', async () => {
-    const { container } = await renderPage('en');
-    expect(container.querySelectorAll('a')).toHaveLength(0);
+  it.each([
+    ['en', 'Read my CV', 'email me'],
+    ['es', 'Lee mi CV', 'escríbeme'],
+  ])('ends with a way to reach me (%s)', async (locale, cvLink, emailLink) => {
+    const { container } = await renderPage(locale);
+    expect(screen.getByRole('link', { name: cvLink }).getAttribute('href')).toBe(`/${locale}`);
+    expect(screen.getByRole('link', { name: emailLink }).getAttribute('href')).toBe(
+      `mailto:${cvData.personal.email}`,
+    );
+    expect(container.querySelectorAll('a')).toHaveLength(2);
   });
 
   it.each(['en', 'es'])('contains no forbidden public terms (%s)', async (locale) => {

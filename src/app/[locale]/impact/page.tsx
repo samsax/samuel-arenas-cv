@@ -5,6 +5,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { Section } from '@/components/ui/Section';
 import { StatTiles } from '@/components/impact/StatTiles';
 import { YearCharts } from '@/components/impact/YearCharts';
+import { cvData } from '@/data/cv-data';
 import { impact, impactStart } from '@/data/impact';
 import { formatMonthYear } from '@/lib/format-date';
 import { generateImpactMetadata } from '@/lib/metadata';
@@ -51,6 +52,15 @@ export default async function ImpactPage({
           </p>
         </header>
 
+        <p className="mb-10 rounded-xl bg-blue-50 p-6 sm:p-8">
+          <span className="block text-5xl font-bold tracking-tight text-zinc-900 sm:text-6xl">
+            {impact.hero.value[lang]}
+          </span>
+          <span className="mt-3 block text-base leading-relaxed text-zinc-700 sm:text-lg">
+            {impact.hero.label[lang]}
+          </span>
+        </p>
+
         <Section id="totals" title={isEs ? 'Totales' : 'Totals'}>
           <StatTiles stats={impact.stats} locale={locale} />
         </Section>
@@ -66,6 +76,21 @@ export default async function ImpactPage({
             ))}
           </ul>
         </Section>
+
+        <p className="mb-6 text-zinc-700">
+          {isEs ? '¿Quieres más detalles? ' : 'Want the details? '}
+          <a href={`/${locale}`} className="font-medium text-blue-700 underline underline-offset-2 hover:text-blue-900">
+            {isEs ? 'Lee mi CV' : 'Read my CV'}
+          </a>
+          {isEs ? ' o ' : ' or '}
+          <a
+            href={`mailto:${cvData.personal.email}`}
+            className="font-medium text-blue-700 underline underline-offset-2 hover:text-blue-900"
+          >
+            {isEs ? 'escríbeme' : 'email me'}
+          </a>
+          .
+        </p>
 
         <p className="border-t border-zinc-200 pt-6 text-xs leading-relaxed text-zinc-500">
           {isEs

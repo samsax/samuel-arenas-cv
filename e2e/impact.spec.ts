@@ -7,9 +7,16 @@ for (const locale of ['en', 'es'] as const) {
       await page.goto(`/${locale}/impact`);
     });
 
-    test('loads with its heading and stats', async ({ page }) => {
+    test('loads with its heading, outcome, stats and two charts', async ({ page }) => {
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(locale === 'en' ? 'Impact' : 'Impacto');
+      await expect(page.getByText(locale === 'en' ? '80%+' : '80 %+', { exact: true })).toBeVisible();
       await expect(page.getByText(locale === 'en' ? '1,000+' : '1000+')).toBeVisible();
+      await expect(page.getByRole('img')).toHaveCount(2);
+    });
+
+    test('the CV link at the bottom opens the CV in the same language', async ({ page }) => {
+      await page.getByRole('link', { name: locale === 'en' ? 'Read my CV' : 'Lee mi CV' }).click();
+      await expect(page).toHaveURL(new RegExp(`/${locale}$`));
     });
 
     test('tells search engines not to index it', async ({ page }) => {
