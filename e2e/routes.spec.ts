@@ -20,6 +20,8 @@ test.describe('discovery files', () => {
     expect(body).toContain(`<loc>${SITE}/en</loc>`);
     expect(body).toContain(`<loc>${SITE}/es</loc>`);
     expect(body).toContain(`hreflang="es" href="${SITE}/es"`);
+    expect(body).toContain(`<loc>${SITE}/en/projects</loc>`);
+    expect(body).toContain(`<loc>${SITE}/es/projects</loc>`);
   });
 
   test('llms.txt is plain text and describes the CV', async ({ request }) => {

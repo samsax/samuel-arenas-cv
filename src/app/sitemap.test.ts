@@ -5,15 +5,21 @@ import sitemap from './sitemap';
 describe('sitemap', () => {
   const entries = sitemap();
 
-  it('lists the English and Spanish pages', () => {
-    expect(entries.map((entry) => entry.url)).toEqual([`${BASE_URL}/en`, `${BASE_URL}/es`]);
+  it('lists the CV and projects pages in English and Spanish', () => {
+    expect(entries.map((entry) => entry.url)).toEqual([
+      `${BASE_URL}/en`,
+      `${BASE_URL}/es`,
+      `${BASE_URL}/en/projects`,
+      `${BASE_URL}/es/projects`,
+    ]);
   });
 
-  it('declares both languages as alternates on every entry', () => {
+  it('declares both languages of the same page as alternates', () => {
     for (const entry of entries) {
+      const page = entry.url.replace(/^.*\/(en|es)/, '');
       expect(entry.alternates?.languages).toEqual({
-        en: `${BASE_URL}/en`,
-        es: `${BASE_URL}/es`,
+        en: `${BASE_URL}/en${page}`,
+        es: `${BASE_URL}/es${page}`,
       });
     }
   });

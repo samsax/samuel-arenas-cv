@@ -53,3 +53,38 @@ export function generateMetadata(locale: string): Metadata {
     },
   };
 }
+
+export function generateProjectsMetadata(locale: string): Metadata {
+  const isEs = locale === 'es';
+  const { fullName } = cvData.personal;
+  const title = `${isEs ? 'Proyectos' : 'Projects'} | ${fullName}`;
+  const description = isEs
+    ? `Proyectos de ${fullName}: Procore (a través de FullStack Labs), DataHome, universidad y personales.`
+    : `Projects by ${fullName}: Procore (through FullStack Labs), DataHome, university, and personal work.`;
+  const url = `${BASE_URL}/${locale}/projects`;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: `${fullName} — CV`,
+      locale: isEs ? 'es_CO' : 'en_US',
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary',
+      title,
+      description,
+    },
+    alternates: {
+      canonical: url,
+      languages: {
+        en: `${BASE_URL}/en/projects`,
+        es: `${BASE_URL}/es/projects`,
+      },
+    },
+  };
+}

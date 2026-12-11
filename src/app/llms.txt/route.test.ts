@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { cvData } from '@/data/cv-data';
+import { projects } from '@/data/projects';
 import { findForbiddenTerms } from '@/test/public-copy';
 import { GET } from './route';
 
@@ -16,6 +17,7 @@ describe('GET /llms.txt', () => {
       '## Summary',
       '## Contact',
       '## Experience',
+      '## Projects',
       '## Skills',
       '## Courses & Certificates',
       '## Education',
@@ -35,6 +37,22 @@ describe('GET /llms.txt', () => {
     }
     for (const cert of cvData.certifications) expect(text).toContain(cert.name);
     expect(text).toContain(`- Now: ${cvData.skills.now.join(', ')}`);
+  });
+
+  it('lists every project with its stack', async () => {
+    const text = await GET().text();
+    for (const project of projects) {
+      expect(text).toContain(`- ${project.name.en}: ${project.summary.en} Stack: ${project.stack.join(', ')}.`);
+    }
+    expect(text).toContain('https://samuel-arenas-cv.vercel.app/en/projects');
+    expect(text).toContain('https://samuel-arenas-cv.vercel.app/es/projects');
+  });
+
+  it('lists the links of personal projects', async () => {
+    const text = await GET().text();
+    for (const link of projects.flatMap((project) => project.links ?? [])) {
+      expect(text).toContain(`${link.label.en}: ${link.url}`);
+    }
   });
 
   it('points to both language versions of the site', async () => {
