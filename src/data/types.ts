@@ -16,6 +16,8 @@ export interface CVData {
     en: string[];
     es: string[];
   };
+  /** ISO year-month the CV content was last updated, e.g. `2026-12`. */
+  lastUpdated: string;
 }
 
 export interface PersonalInfo {

@@ -237,4 +237,6 @@ export const cvData: CVData = {
     en: ['Playing saxophone (Jazz & Latin)', 'Enjoying specialty coffee', 'Barbecuing (BBQ)'],
     es: ['Tocar saxofón (Jazz y ritmos latinos)', 'Disfrutar café de especialidad', 'Hacer asados (BBQ)'],
   },
+
+  lastUpdated: '2026-12',
 };

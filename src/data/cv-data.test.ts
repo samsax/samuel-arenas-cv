@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { collectStrings, findForbiddenTerms } from '@/test/public-copy';
+import { formatMonthYear } from '@/lib/format-date';
 import { cvData } from './cv-data';
 
 const ISO_YEAR_MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
@@ -138,6 +139,14 @@ describe('cvData skills', () => {
     for (const skill of cvData.skills.now) {
       expect(experienceText, skill).toContain(skill.toLowerCase());
     }
+  });
+});
+
+describe('cvData lastUpdated', () => {
+  it('stores an ISO year-month that formats in both locales for the footer', () => {
+    expect(cvData.lastUpdated).toMatch(ISO_YEAR_MONTH);
+    expect(formatMonthYear(cvData.lastUpdated, 'en')).toBe('Dec 2026');
+    expect(formatMonthYear(cvData.lastUpdated, 'es')).toBe('dic de 2026');
   });
 });
 
