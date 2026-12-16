@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import React from 'react';
 import { Section } from '@/components/ui/Section';
 import { cvData } from '@/data/cv-data';
@@ -42,10 +43,10 @@ export function Certifications({ locale }: CertificationsProps) {
                   aria-label={cert.issuer}
                   className="mt-0.5 shrink-0"
                 >
-                  <img src={cert.logo} alt="" className="h-4 w-5 object-contain" />
+                  <Image src={cert.logo} alt="" width={20} height={16} className="h-4 w-5 object-contain" />
                 </a>
               ) : cert.logo ? (
-                <img src={cert.logo} alt="" className="mt-0.5 h-4 w-5 object-contain shrink-0" />
+                <Image src={cert.logo} alt="" width={20} height={16} className="mt-0.5 h-4 w-5 object-contain shrink-0" />
               ) : (
                 <span className="text-blue-600 mt-0.5">📜</span>
               )}
