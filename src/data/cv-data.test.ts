@@ -82,6 +82,10 @@ describe('cvData dates', () => {
     }
     for (const cert of cvData.certifications) {
       if (cert.issuedAt) expect(cert.issuedAt).toMatch(ISO_YEAR_MONTH);
+      if (cert.expiresAt) {
+        expect(cert.expiresAt).toMatch(ISO_YEAR_MONTH);
+        expect(cert.issuedAt && cert.expiresAt > cert.issuedAt).toBe(true);
+      }
     }
     expect(cvData.education.startDate).toMatch(ISO_YEAR_MONTH);
     expect(cvData.education.endDate).toMatch(ISO_YEAR_MONTH);
