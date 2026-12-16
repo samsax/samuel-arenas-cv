@@ -59,8 +59,15 @@ export interface Role {
 export interface Certification {
   name: string;
   issuer?: string;
+  /** Public page for the issuer. The logo links here. */
+  issuerUrl?: string;
+  /** Path under /public, shown in place of the default mark. */
+  logo?: string;
   /** ISO year-month. */
   issuedAt?: string;
+  /** ISO year-month. */
+  expiresAt?: string;
+  credentialId?: string;
 }
 
 export interface Education {

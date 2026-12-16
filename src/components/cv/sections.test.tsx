@@ -47,13 +47,23 @@ describe('Certifications', () => {
     expect(screen.getByRole('heading', { name: 'Courses & Certificates' })).toBeTruthy();
     expect(screen.getAllByRole('listitem')).toHaveLength(cvData.certifications.length);
     for (const cert of cvData.certifications) expect(screen.getByText(cert.name)).toBeTruthy();
-    expect(screen.getByText('Anthropic • May 2026')).toBeTruthy();
+    expect(screen.getByText('Anthropic • Issued May 2026')).toBeTruthy();
+    expect(screen.getByText('FullStack • Issued Dec 2026 · Expires Dec 2027')).toBeTruthy();
+    expect(screen.getByText('Credential ID FS-MXNBV062965')).toBeTruthy();
+    for (const cert of cvData.certifications) {
+      expect(screen.getByText(`Credential ID ${cert.credentialId}`)).toBeTruthy();
+    }
+    const logo = screen.getByRole('link', { name: 'FullStack' });
+    expect(logo.getAttribute('href')).toBe('https://www.linkedin.com/company/6654288/');
+    expect(logo.querySelector('img')?.getAttribute('src')).toBe('/logos/fullstack.svg');
   });
 
   it('localizes the heading and dates in Spanish', () => {
     render(<Certifications locale="es" />);
     expect(screen.getByRole('heading', { name: 'Cursos y certificados' })).toBeTruthy();
-    expect(screen.getByText('Anthropic • may de 2026')).toBeTruthy();
+    expect(screen.getByText('Anthropic • Emitido may de 2026')).toBeTruthy();
+    expect(screen.getByText('FullStack • Emitido dic de 2026 · Vence dic de 2027')).toBeTruthy();
+    expect(screen.getByText('ID de credencial FS-MXNBV062965')).toBeTruthy();
   });
 });
 

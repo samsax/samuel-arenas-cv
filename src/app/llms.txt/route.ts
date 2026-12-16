@@ -65,10 +65,14 @@ export function GET() {
     `- Earlier: ${skills.earlier.join(', ')}`,
     '',
     '## Courses & Certificates',
-    ...certifications.map(
-      (cert) =>
-        `- ${cert.name}${cert.issuer ? `, ${cert.issuer}` : ''}${cert.issuedAt ? ` (${formatMonthYear(cert.issuedAt, 'en')})` : ''}`,
-    ),
+    ...certifications.map((cert) => {
+      const issued = cert.issuedAt ? formatMonthYear(cert.issuedAt, 'en') : null;
+      const expires = cert.expiresAt ? formatMonthYear(cert.expiresAt, 'en') : null;
+      const when = issued && expires ? `${issued} – ${expires}` : issued;
+      const id = cert.credentialId ? `ID ${cert.credentialId}` : null;
+      const details = [when, id].filter(Boolean).join(', ');
+      return `- ${cert.name}${cert.issuer ? `, ${cert.issuer}` : ''}${details ? ` (${details})` : ''}`;
+    }),
     '',
     '## Education',
     `- ${education.degree.en}, ${education.institution} (${formatMonthYear(education.startDate, 'en')} – ${formatMonthYear(education.endDate, 'en')})`,

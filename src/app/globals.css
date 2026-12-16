@@ -9,7 +9,7 @@
 @media print {
   html {
     /* Keep the CV at two pages (EN and ES); recheck page count after copy changes. */
-    zoom: 0.85;
+    zoom: 0.83;
   }
   .no-print {
     display: none !important;

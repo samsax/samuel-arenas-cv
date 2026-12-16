@@ -54,8 +54,20 @@ export function generateJsonLd(locale: string) {
         hasCredential: certifications.map((cert) => ({
           '@type': 'EducationalOccupationalCredential',
           name: cert.name,
-          ...(cert.issuer ? { recognizedBy: { '@type': 'Organization', name: cert.issuer } } : {}),
+          ...(cert.issuer
+            ? {
+                recognizedBy: {
+                  '@type': 'Organization',
+                  name: cert.issuer,
+                  ...(cert.issuerUrl ? { url: cert.issuerUrl } : {}),
+                },
+              }
+            : {}),
           ...(cert.issuedAt ? { dateCreated: cert.issuedAt } : {}),
+          ...(cert.expiresAt ? { expires: cert.expiresAt } : {}),
+          ...(cert.credentialId
+            ? { identifier: { '@type': 'PropertyValue', propertyID: 'Credential ID', value: cert.credentialId } }
+            : {}),
         })),
       },
     ],
