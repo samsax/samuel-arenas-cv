@@ -59,6 +59,22 @@ describe('generateJsonLd', () => {
     });
   });
 
+  it('includes the expiry date and credential ID', () => {
+    const credentials = nodeOfType('en', 'Person').hasCredential as Node[];
+    const fullstack = credentials.find((credential) => credential.name === 'Agentic React + Node Engineer');
+    expect(fullstack).toMatchObject({
+      expires: '2027-12',
+      identifier: { '@type': 'PropertyValue', propertyID: 'Credential ID', value: 'FS-MXNBV062965' },
+    });
+  });
+
+  it('leaves out the expiry date when a certificate does not expire', () => {
+    const credentials = nodeOfType('en', 'Person').hasCredential as Node[];
+    const course = credentials.find((credential) => credential.name === 'Claude Code in Action');
+    expect(course).toMatchObject({ identifier: { value: '9gsyda8bu9tu' } });
+    expect(course).not.toHaveProperty('expires');
+  });
+
   it('names FullStack Labs as the employer', () => {
     expect(nodeOfType('en', 'Person').worksFor).toEqual({
       '@type': 'Organization',
