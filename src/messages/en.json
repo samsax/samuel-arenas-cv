@@ -35,6 +35,7 @@
   },
   "footer": {
     "copyright": "© {year} Samuel David Arenas Pareja. All rights reserved.",
-    "builtWith": "Designed with Next.js 16 (App Router), Tailwind CSS & optimized for AI discovery."
+    "builtWith": "Designed with Next.js 16 (App Router), Tailwind CSS & optimized for AI discovery.",
+    "lastUpdated": "Last updated: {date}"
   }
 }

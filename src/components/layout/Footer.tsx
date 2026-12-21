@@ -1,5 +1,8 @@
 import React from 'react';
 import { cvData } from '@/data/cv-data';
+import { formatMonthYear } from '@/lib/format-date';
+import en from '@/messages/en.json';
+import es from '@/messages/es.json';
 
 interface FooterProps {
   locale: string;
@@ -7,14 +10,18 @@ interface FooterProps {
 
 export function Footer({ locale }: FooterProps) {
   const isEs = locale === 'es';
+  const messages = isEs ? es : en;
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-16 py-8 border-t border-zinc-200 bg-zinc-50 text-center text-xs text-zinc-500 no-print">
+    <footer className="mt-16 py-8 border-t border-zinc-200 bg-zinc-50 text-center text-xs text-zinc-500 no-print print:hidden">
       <div className="max-w-4xl mx-auto px-4 space-y-2">
         <p>
           © {year} {cvData.personal.fullName}.{' '}
           {isEs ? 'Todos los derechos reservados.' : 'All rights reserved.'}
+        </p>
+        <p>
+          {messages.footer.lastUpdated.replace('{date}', formatMonthYear(cvData.lastUpdated, locale))}
         </p>
         <p className="text-zinc-500">
           {isEs

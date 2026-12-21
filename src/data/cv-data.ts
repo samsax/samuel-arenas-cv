@@ -159,6 +159,14 @@ export const cvData: CVData = {
       credentialId: 'FS-MXNBV062965',
     },
     {
+      name: 'Building with the Claude API',
+      issuer: 'Anthropic',
+      issuerUrl: 'https://www.anthropic.com',
+      logo: '/logos/anthropic.svg',
+      issuedAt: '2026-12',
+      credentialId: '03a03b477c43650cdbfa6fdb0de767a3',
+    },
+    {
       name: 'Introduction to Model Context Protocol',
       issuer: 'Anthropic',
       issuerUrl: 'https://www.anthropic.com',
@@ -237,4 +245,6 @@ export const cvData: CVData = {
     en: ['Playing saxophone (Jazz & Latin)', 'Enjoying specialty coffee', 'Barbecuing (BBQ)'],
     es: ['Tocar saxofón (Jazz y ritmos latinos)', 'Disfrutar café de especialidad', 'Hacer asados (BBQ)'],
   },
+
+  lastUpdated: '2026-12',
 };
