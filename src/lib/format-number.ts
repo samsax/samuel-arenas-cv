@@ -19,13 +19,20 @@ export function formatStat(value: number, locale: string, roundDownTo?: number):
 }
 
 /**
+ * Rounds down to `decimals` decimals. toPrecision drops float noise first,
+ * such as 0.29 * 100 = 28.999999999999996.
+ */
+function floorToDecimals(value: number, decimals: number): number {
+  const factor = 10 ** decimals;
+  return Math.floor(Number((value * factor).toPrecision(12))) / factor;
+}
+
+/**
  * Formats a fraction as a percent in the page locale (0.42 is "42%" in en, "42 %" in es).
  * Rounded down to `decimals` decimals so it never overstates (0.4299 is "42%").
  */
 export function formatPercent(value: number, locale: string, decimals = 0): string {
-  const factor = 10 ** (decimals + 2);
-  // toPrecision drops float noise such as 0.29 * 100 = 28.999999999999996.
-  const floored = Math.floor(Number((value * factor).toPrecision(12))) / factor;
+  const floored = floorToDecimals(value * 100, decimals) / 100;
   return new Intl.NumberFormat(LOCALE_TAGS[locale] ?? LOCALE_TAGS.en, {
     style: 'percent',
     minimumFractionDigits: decimals,
@@ -35,9 +42,8 @@ export function formatPercent(value: number, locale: string, decimals = 0): stri
 
 /** Formats a number with exactly `decimals` decimals, rounded down so it never overstates (1.82 is "1.8"). */
 export function formatDecimal(value: number, locale: string, decimals: number): string {
-  const factor = 10 ** decimals;
   return new Intl.NumberFormat(LOCALE_TAGS[locale] ?? LOCALE_TAGS.en, {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
-  }).format(Math.floor(Number((value * factor).toPrecision(12))) / factor);
+  }).format(floorToDecimals(value, decimals));
 }
