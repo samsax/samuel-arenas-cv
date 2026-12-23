@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { cvData } from '@/data/cv-data';
 import { findForbiddenTerms } from '@/test/public-copy';
-import { BASE_URL, generateImpactMetadata, generateMetadata } from './metadata';
+import { BASE_URL, generateImpactMetadata, generateMetadata, generateProjectsMetadata } from './metadata';
 
 describe('generateMetadata', () => {
   it('builds the English title, description and Open Graph locale', () => {
@@ -62,5 +62,35 @@ describe('generateImpactMetadata', () => {
 
   it.each(['en', 'es'])('contains no forbidden public terms (%s)', (locale) => {
     expect(findForbiddenTerms(JSON.stringify(generateImpactMetadata(locale)))).toEqual([]);
+  });
+});
+
+describe.each([
+  { page: 'cv', generate: generateMetadata, path: '', type: 'profile', robots: { index: true, follow: true } },
+  { page: 'projects', generate: generateProjectsMetadata, path: '/projects', type: 'website', robots: undefined },
+  { page: 'impact', generate: generateImpactMetadata, path: '/impact', type: 'website', robots: { index: false, follow: false } },
+])('social and robots metadata ($page)', ({ generate, path, type, robots }) => {
+  it.each([
+    ['en', 'en_US'],
+    ['es', 'es_CO'],
+  ])('describes the page for Open Graph (%s)', (locale, ogLocale) => {
+    const meta = generate(locale);
+    expect(meta.openGraph).toEqual({
+      title: meta.title,
+      description: meta.description,
+      url: `${BASE_URL}/${locale}${path}`,
+      siteName: 'Samuel David Arenas Pareja — CV',
+      locale: ogLocale,
+      type,
+    });
+  });
+
+  it.each(['en', 'es'])('uses a summary Twitter card (%s)', (locale) => {
+    const meta = generate(locale);
+    expect(meta.twitter).toEqual({ card: 'summary', title: meta.title, description: meta.description });
+  });
+
+  it.each(['en', 'es'])('sets the robots rule (%s)', (locale) => {
+    expect(generate(locale).robots).toEqual(robots);
   });
 });
