@@ -3,6 +3,48 @@ import { cvData } from '@/data/cv-data';
 
 export const BASE_URL = 'https://samuel-arenas-cv.vercel.app';
 
+interface PageMetadataOptions {
+  locale: string;
+  /** Path after the locale, such as `/projects`. Empty for the CV page. */
+  path: string;
+  title: string;
+  description: string;
+  type: 'profile' | 'website';
+}
+
+/**
+ * Metadata that every page shares: title, description, social cards and language URLs.
+ * Does not set `robots`: a page without it inherits `index, follow` from the locale layout.
+ */
+function buildPageMetadata({ locale, path, title, description, type }: PageMetadataOptions): Metadata {
+  const url = `${BASE_URL}/${locale}${path}`;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: `${cvData.personal.fullName} — CV`,
+      locale: locale === 'es' ? 'es_CO' : 'en_US',
+      type,
+    },
+    twitter: {
+      card: 'summary',
+      title,
+      description,
+    },
+    alternates: {
+      canonical: url,
+      languages: {
+        en: `${BASE_URL}/en${path}`,
+        es: `${BASE_URL}/es${path}`,
+      },
+    },
+  };
+}
+
 export function generateMetadata(locale: string): Metadata {
   const isEs = locale === 'es';
   const { personal, summary } = cvData;
@@ -10,8 +52,7 @@ export function generateMetadata(locale: string): Metadata {
   const description = isEs ? summary.es : summary.en;
 
   return {
-    title,
-    description,
+    ...buildPageMetadata({ locale, path: '', title, description, type: 'profile' }),
     keywords: [
       'Samuel David Arenas Pareja',
       'Senior Full-Stack Engineer',
@@ -27,26 +68,6 @@ export function generateMetadata(locale: string): Metadata {
     ],
     authors: [{ name: personal.fullName, url: personal.linkedin }],
     creator: personal.fullName,
-    openGraph: {
-      title,
-      description,
-      url: `${BASE_URL}/${locale}`,
-      siteName: `${personal.fullName} — CV`,
-      locale: isEs ? 'es_CO' : 'en_US',
-      type: 'profile',
-    },
-    twitter: {
-      card: 'summary',
-      title,
-      description,
-    },
-    alternates: {
-      canonical: `${BASE_URL}/${locale}`,
-      languages: {
-        en: `${BASE_URL}/en`,
-        es: `${BASE_URL}/es`,
-      },
-    },
     robots: {
       index: true,
       follow: true,
@@ -61,32 +82,8 @@ export function generateProjectsMetadata(locale: string): Metadata {
   const description = isEs
     ? `Proyectos de ${fullName}: Procore (a través de FullStack Labs), DataHome, universidad y personales.`
     : `Projects by ${fullName}: Procore (through FullStack Labs), DataHome, university, and personal work.`;
-  const url = `${BASE_URL}/${locale}/projects`;
 
-  return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      url,
-      siteName: `${fullName} — CV`,
-      locale: isEs ? 'es_CO' : 'en_US',
-      type: 'website',
-    },
-    twitter: {
-      card: 'summary',
-      title,
-      description,
-    },
-    alternates: {
-      canonical: url,
-      languages: {
-        en: `${BASE_URL}/en/projects`,
-        es: `${BASE_URL}/es/projects`,
-      },
-    },
-  };
+  return buildPageMetadata({ locale, path: '/projects', title, description, type: 'website' });
 }
 
 /**
@@ -100,31 +97,9 @@ export function generateImpactMetadata(locale: string): Metadata {
   const description = isEs
     ? 'Mi trabajo en números: pull requests, revisiones y tickets de Jira por año.'
     : 'My work in numbers: pull requests, reviews and Jira tickets per year.';
-  const url = `${BASE_URL}/${locale}/impact`;
 
   return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      url,
-      siteName: `${fullName} — CV`,
-      locale: isEs ? 'es_CO' : 'en_US',
-      type: 'website',
-    },
-    twitter: {
-      card: 'summary',
-      title,
-      description,
-    },
-    alternates: {
-      canonical: url,
-      languages: {
-        en: `${BASE_URL}/en/impact`,
-        es: `${BASE_URL}/es/impact`,
-      },
-    },
+    ...buildPageMetadata({ locale, path: '/impact', title, description, type: 'website' }),
     robots: {
       index: false,
       follow: false,
