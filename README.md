@@ -62,12 +62,14 @@ samuel-arenas-cv/
 │   │   └── request.ts         # Server-side request locale loader
 │   ├── lib/
 │   │   ├── format-date.ts     # ISO year-month to localized "Apr 2024" / "abr de 2024"
+│   │   ├── format-number.ts   # Localized counts, percents and decimals for the impact page
 │   │   ├── metadata.ts        # Open Graph & SEO metadata generator
 │   │   └── schema.ts          # Schema.org structured data generator
 │   └── messages/
 │       ├── en.json            # English translations
 │       └── es.json            # Spanish translations
 ├── .github/workflows/ci.yml   # Lint, typecheck, test and build on PRs and master
+├── .github/workflows/pdf-check.yml  # Fails a PR that changes the CV data but not the PDFs
 ├── vitest.config.mts          # Vitest config (Node by default, jsdom per file)
 ├── scripts/
 │   └── generate-pdfs.mjs      # `pnpm pdf`: prints both PDFs (Windows, macOS, Linux)
@@ -164,3 +166,4 @@ The script builds the site, serves it on port 3457, prints `/en` and `/es` with 
 - **Browser:** it looks for Chrome, then Edge, in the standard install locations. Set `CHROME_PATH` to the executable to use a different one, for example in PowerShell: `$env:CHROME_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"; pnpm pdf`.
 - **Port:** set `PORT` if 3457 is taken.
 - **Check:** open both PDFs and confirm they are two pages. The navbar, footer and buttons are hidden in print.
+- **CI check:** `.github/workflows/pdf-check.yml` fails a pull request that changes `src/data/cv-data.ts` without reprinting both PDFs, or if a PDF is missing. It only warns when another file that affects the printed CV changes, such as a CV component or `globals.css`. It compares commits, not PDF contents, so it does not check the page count.
