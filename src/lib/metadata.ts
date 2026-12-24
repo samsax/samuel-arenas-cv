@@ -12,7 +12,10 @@ interface PageMetadataOptions {
   type: 'profile' | 'website';
 }
 
-/** Metadata that every page shares: title, description, social cards and language URLs. */
+/**
+ * Metadata that every page shares: title, description, social cards and language URLs.
+ * Does not set `robots`: a page without it inherits `index, follow` from the locale layout.
+ */
 function buildPageMetadata({ locale, path, title, description, type }: PageMetadataOptions): Metadata {
   const url = `${BASE_URL}/${locale}${path}`;
 
