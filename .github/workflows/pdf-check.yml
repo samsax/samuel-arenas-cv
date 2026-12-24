@@ -1,0 +1,93 @@
+name: PDF check
+
+on:
+  pull_request:
+
+# A newer run for the same PR replaces the one still in progress.
+concurrency:
+  group: pdf-check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  pdf-check:
+    name: CV PDFs match the CV data
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # On a pull request this checks out the merge of the PR into its base branch.
+      # The full history is needed to find the commit that last changed each PDF.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # Compares commits, not PDF contents: each print differs, even with the same data.
+      # Stale CV data fails the check. Other files only warn, because many edits to them
+      # do not change the printed CV.
+      - name: Check that the PDFs were regenerated
+        run: |
+          data=src/data/cv-data.ts
+          pdfs=(public/Samuel_Arenas_CV_EN.pdf public/Samuel_Arenas_CV_ES.pdf)
+          # "literal" stops Git from reading [locale] as a wildcard.
+          sources=(
+            "$data"
+            src/components/cv
+            src/components/ui
+            src/messages
+            src/app/globals.css
+            src/lib/format-date.ts
+            ':(literal)src/app/[locale]/layout.tsx'
+            ':(literal)src/app/[locale]/page.tsx'
+            ':(exclude,glob)**/*.test.*'
+          )
+
+          missing=""
+          for pdf in "${pdfs[@]}"; do
+            if [ ! -f "$pdf" ]; then
+              missing="$missing $pdf"
+            fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::error title=CV PDFs are missing::These files do not exist:$missing. Run 'pnpm pdf', check that each PDF has two pages, then commit both files."
+            exit 1
+          fi
+
+          # HEAD^1 is the base branch, so this diff is what the PR changes.
+          changed=$(git diff --name-only --no-renames HEAD^1 HEAD -- "${sources[@]}")
+          if [ -z "$changed" ]; then
+            echo "No file that affects the PDFs changed in this PR. Nothing to check."
+            exit 0
+          fi
+
+          # A changed file is newer than a PDF if it differs from its version in the
+          # commit that last printed that PDF.
+          stale_pdfs=""
+          newer_files=""
+          for pdf in "${pdfs[@]}"; do
+            printed_in=$(git log -1 --format=%H -- "$pdf")
+            while IFS= read -r file; do
+              if git --literal-pathspecs diff --quiet "$printed_in" HEAD -- "$file"; then
+                continue
+              fi
+              if [ "$file" = "$data" ]; then
+                stale_pdfs="$stale_pdfs $pdf"
+              elif [[ " $newer_files " != *" $file "* ]]; then
+                newer_files="$newer_files $file"
+              fi
+            done <<< "$changed"
+          done
+
+          if [ -n "$newer_files" ]; then
+            echo "::warning title=CV PDFs may be out of date::These files changed, but the PDFs were not both regenerated afterwards:$newer_files. If the printed CV looks different, run 'pnpm pdf', check that each PDF has two pages, then commit both files."
+          fi
+
+          if [ -n "$stale_pdfs" ]; then
+            echo "::error file=$data,title=CV PDFs are out of date::$data changed, but these PDFs were not regenerated afterwards:$stale_pdfs. Run 'pnpm pdf', check that each PDF has two pages, then commit both files."
+            exit 1
+          fi
+
+          if [ -z "$newer_files" ]; then
+            echo "Both PDFs were regenerated after the last change to the files they depend on."
+          fi
